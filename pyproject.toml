@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ducky-one2-tkl-tools"
+version = "0.1.0"
+description = "Linux firmware flasher for the Ducky One 2 TKL (non-backlit)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Igor Klochko" }]
+
+[project.scripts]
+ducky_flash = "ducky_flash:cli"
+
+[tool.setuptools]
+py-modules = ["ducky_flash", "extract_fw"]

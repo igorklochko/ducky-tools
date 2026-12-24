@@ -1,0 +1,10 @@
+# Ducky's files are copyrighted: never commit updaters or extracted firmware.
+*.exe
+*.bin
+*.info
+*.elf
+stock_firmware/
+__pycache__/
+*.egg-info/
+build/
+dist/

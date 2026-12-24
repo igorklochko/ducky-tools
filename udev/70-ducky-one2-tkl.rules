@@ -1,0 +1,4 @@
+# Lets the logged-in user flash the Ducky One 2 TKL (non-backlit) without sudo.
+# Stock firmware and bootloader, then QMK.
+KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="0295|1295", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="445b", ATTRS{idProduct}=="0295", TAG+="uaccess"
