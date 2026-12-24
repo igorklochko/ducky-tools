@@ -67,8 +67,7 @@ Ducky's firmware is copyrighted and not included. Download the official updater
     python3 extract_fw.py One2_TKL_NL_V1.00.07_295.exe stock_firmware
     ducky_flash flash stock_firmware/US_Layout.bin
 
-Rewriting stock over stock has been tested. Going from QMK back to stock uses the same steps but has not
-been tried yet.
+Tested in both directions: from QMK to the stock US firmware and back to QMK.
 
 ## Documentation
 

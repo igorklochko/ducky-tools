@@ -76,5 +76,6 @@ application address, and explains this:
 
 - Bootloader round trip, info, mode and version queries.
 - Erase, address, write, sum, CRC-32 and version page read-back, with the stock US image and with QMK.
+- Going from QMK to stock and back.
 
 Clearing the chip's read protection over SWD would erase the bootloader too, and no copy of it is known.
