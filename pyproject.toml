@@ -12,6 +12,9 @@ license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [{ name = "Igor Klochko" }]
 
+[project.urls]
+Homepage = "https://github.com/igorklochko/ducky-one2-tkl-tools"
+
 [project.scripts]
 ducky_flash = "ducky_flash:cli"
 

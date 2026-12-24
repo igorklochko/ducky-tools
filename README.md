@@ -29,7 +29,7 @@ ready. You do this at your own risk.
 
 Needs Python 3.9 or newer and nothing else. Either run `python3 ducky_flash.py` from this folder, or:
 
-    pipx install .
+    pipx install git+https://github.com/igorklochko/ducky-one2-tkl-tools
 
 To use it without `sudo`, install the udev rule and replug the keyboard:
 
@@ -50,6 +50,8 @@ The rule lets any program you run talk to the keyboard's update interface.
 
 Stock firmware is restarted into the bootloader for you. If the keyboard runs QMK, the tool asks you to
 press **Fn+Esc**. If that does nothing, unplug it and plug it back in while holding **Esc**.
+
+With the QMK port, `make ducky/one2tkl_nl:default:flash` builds the firmware and then runs this tool.
 
 Keep the computer awake while flashing:
 

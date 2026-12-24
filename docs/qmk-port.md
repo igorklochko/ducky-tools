@@ -31,9 +31,8 @@ boot word.
 
 ## Status on hardware
 
-Tested with builds made before the port was reorganised for submission: keys, Caps and Scroll Lock lights, DIP
-switches, one short suspend, both manual ways into the bootloader. The reorganised version has been flashed and
-starts; the individual features still need repeating on it.
+Tested on one US keyboard: keys, Caps and Scroll Lock lights, DIP switches, suspend and wake, and both manual ways
+into the bootloader.
 
 Not supported: saved settings and the third light. ISO layouts are untested.
 
