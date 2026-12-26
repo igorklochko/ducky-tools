@@ -1,23 +1,19 @@
-# Ducky One 2 TKL (non-backlit) tools
+# Ducky keyboard tools
 
-A Linux firmware flasher for the **Ducky One 2 TKL without backlight**, and documentation of its
-hardware, stock firmware and bootloader. It installs [QMK](https://qmk.fm) builds or puts Ducky's own
-firmware back.
+Linux tools for the firmware of Ducky keyboards, and documentation of their hardware, stock firmware and
+bootloaders. The flasher installs [QMK](https://qmk.fm) builds or puts Ducky's own firmware back.
 
-This is an unofficial project, not connected with Ducky. It has been tested on **one keyboard** (US layout).
+This is an unofficial project, not connected with Ducky.
 
-## Is this your keyboard?
+## Supported keyboards
 
-Run `lsusb`. You need one of these:
+| Keyboard | Stock | Bootloader | QMK | Tested on |
+|---|---|---|---|---|
+| [One 2 TKL, non-backlit](keyboards/one2tkl_nl/hardware.md) | `04d9:0295` | `04d9:1295` | `445b:0295` | One keyboard, US layout |
 
-| USB ID | Meaning |
-|---|---|
-| `04d9:0295` | Stock firmware |
-| `04d9:1295` | Bootloader |
-| `445b:0295` | QMK |
-
-**Do not use it on any other Ducky**, including the RGB and white-backlit One 2 TKL. They have different
-hardware. The tool checks the bootloader's ID, offset and size before it erases anything.
+Run `lsusb` to see your keyboard's ID. **The flasher refuses every other model**, including the RGB and
+white-backlit One 2 TKL, which have different hardware. Changing the IDs in the code to get past that can leave
+a keyboard unusable; see [Adding a keyboard](docs/adding-a-keyboard.md).
 
 ## Risks
 
@@ -29,11 +25,11 @@ ready. You do this at your own risk.
 
 Needs Python 3.9 or newer and nothing else. Either run `python3 ducky_flash.py` from this folder, or:
 
-    pipx install git+https://github.com/igorklochko/ducky-one2-tkl-tools
+    pipx install git+https://github.com/igorklochko/ducky-tools
 
 To use it without `sudo`, install the udev rule and replug the keyboard:
 
-    sudo cp udev/70-ducky-one2-tkl.rules /etc/udev/rules.d/
+    sudo cp udev/70-ducky.rules /etc/udev/rules.d/
     sudo udevadm control --reload
 
 The rule lets any program you run talk to the keyboard's update interface.
@@ -61,7 +57,7 @@ If flashing fails three times, **leave the keyboard plugged in** and run the com
 
 ## Going back to Ducky's firmware
 
-Ducky's firmware is copyrighted and not included. Download the official updater
+Ducky's firmware is copyrighted and not included. For the One 2 TKL non-backlit, download the official updater
 `One2_TKL_NL_V1.00.07_295.exe` from Ducky and extract it, without running it:
 
     python3 extract_fw.py One2_TKL_NL_V1.00.07_295.exe stock_firmware
@@ -71,18 +67,26 @@ Tested in both directions: from QMK to the stock US firmware and back to QMK.
 
 ## Documentation
 
-- [Hardware](docs/hardware.md): chip, key matrix, DIP switches, lock LEDs, clock
+General:
+
 - [Bootloader and update protocol](docs/bootloader.md)
-- [Updater file format and stock firmware](docs/stock-firmware.md)
-- [Notes for the QMK port](docs/qmk-port.md)
+- [Updater file format](docs/updater-format.md)
+- [Adding a keyboard](docs/adding-a-keyboard.md)
+
+One 2 TKL, non-backlit:
+
+- [Hardware](keyboards/one2tkl_nl/hardware.md): chip, key matrix, DIP switches, lock LEDs, clock
+- [Stock firmware](keyboards/one2tkl_nl/stock-firmware.md)
+- [Notes for the QMK port](keyboards/one2tkl_nl/qmk-port.md)
 
 ## Development
 
     python3 tests/test_flash.py
 
 This uses a simulated bootloader and never opens a device. Set `DUCKY_UPDATER` to the path of Ducky's
-updater to also compare with the official data. The scripts in `analysis/` run the stock and QMK firmware in
-an emulator; see [docs/qmk-port.md](docs/qmk-port.md).
+updater to also compare with the official data. The scripts in
+`keyboards/one2tkl_nl/analysis/` run the stock and QMK firmware in an emulator; see the
+[QMK notes](keyboards/one2tkl_nl/qmk-port.md).
 
 ## Credits and licence
 

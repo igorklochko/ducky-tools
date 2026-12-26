@@ -13,17 +13,7 @@ data appended at `0x2d7a00` in the `.maaV102` container format. Its trailer is 2
 Each image is followed by a 180-byte version page. The two images have the same matrix pins and base keymap.
 They first differ at `0x339c`.
 
-## Decoding
-
-1. In each group of 5 bytes, swap the first and last. Leave the final group alone when the length is a multiple
-   of 5.
-2. Swap the bytes in each pair.
-3. For each byte: `((x - 7) << 4) + (x >> 4)`, modulo 256.
-4. Firmware images only: XOR with a repeating 13-word (52-byte) key.
-
-pok3rtool, as read in December 2026, also swaps that final group. The official updater does not (loop bound at
-`0x401000`). For the US image this changes two bytes near the end, and it damages the version page's magic. The
-version page read back from a real keyboard matches the decoding above.
+The file is decoded as described in [updater-format.md](../../docs/updater-format.md).
 
 ## Addresses
 

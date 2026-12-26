@@ -1,7 +1,10 @@
 # Bootloader and update protocol
 
 Labels: **Confirmed** = read directly from the firmware, updater or USB descriptors, or seen on the
-keyboard. **Likely** = strong inference. Addresses are in stock firmware V1.00.07, US build.
+keyboard. **Likely** = strong inference.
+
+Everything here comes from the [One 2 TKL non-backlit](../keyboards/one2tkl_nl/hardware.md), stock firmware V1.00.07
+US. Other Ducky models may use the same protocol, but their IDs, addresses, key and marker must be checked first.
 
 The bootloader occupies the flash below the application. The updater does not contain it and it has not been
 read out, so what it does internally is inferred.

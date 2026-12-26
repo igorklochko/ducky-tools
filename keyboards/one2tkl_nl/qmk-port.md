@@ -5,7 +5,7 @@ The port is `keyboards/ducky/one2tkl_nl` in QMK. It was not part of QMK when thi
 ## What a firmware for this board needs
 
 - Vector table at `0x3200`, and VTOR set by the application.
-- The marker at `0x3bf8`, see [bootloader.md](bootloader.md). The linker script places it and starts the code at
+- The marker at `0x3bf8`, see [bootloader.md](../../docs/bootloader.md). The linker script places it and starts the code at
   `0x3c04`.
 - The top 32 bytes of RAM left alone.
 - The PLL fed from HSI (`HT32_PLL_USE_HSE FALSE`), with the USB trim switched on.
